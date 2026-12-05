@@ -96,7 +96,7 @@ public class RobotHardware extends LinearOpMode {
         intake1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intake2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        motorfl.setDirection(DcMotor.Direction.REVERSE);
+        motorfl.setDirection(DcMotor.Direction.FORWARD);
         motorbl.setDirection(DcMotor.Direction.REVERSE);
         motorfr.setDirection(DcMotor.Direction.FORWARD);
         motorbr.setDirection(DcMotor.Direction.FORWARD);
