@@ -75,7 +75,7 @@ public class RobotHardware extends LinearOpMode {
 
     // ==========================================
     // INITIALIZE HARDWARE
-    // ==========================================
+    // ==========================================.
 
     public void init(HardwareMap ahwMap) {
 
