@@ -30,7 +30,6 @@
 package org.firstinspires.ftc.teamcode.auto;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
 
 /*
  * This OpMode illustrates the concept of driving a path based on time.
@@ -52,7 +51,7 @@ import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
  */
 
 @Autonomous(name="intake", group="Robot")
-public class intake extends RobotHardware {
+public class intake extends AutoHardware {
 
     @Override
     public void runOpMode() {

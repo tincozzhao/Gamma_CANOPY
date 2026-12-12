@@ -31,7 +31,6 @@ package org.firstinspires.ftc.teamcode.auto;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
 /*
  * This OpMode illustrates the concept of driving a path based on time.
  * The code is structured as a LinearOpMode
@@ -52,7 +51,7 @@ import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
  */
 
 @Autonomous(name="leave_parkingzone", group="Robot")
-public class leave_parkingzone extends RobotHardware {
+public class leave_parkingzone extends AutoHardware {
 
     @Override
     public void runOpMode() {
