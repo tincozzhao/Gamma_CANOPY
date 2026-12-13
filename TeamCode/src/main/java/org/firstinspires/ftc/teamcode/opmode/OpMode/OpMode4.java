@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.opmode.OpMode;
 
 import static org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients.HOGBACK_MIN_VELOCITY;
 import static org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients.HOGBACK_TARGET_VELOCITY;
-import static org.firstinspires.ftc.teamcode.common.hardware.RobotHardware.LaunchState.IDLE;
+import static org.firstinspires.ftc.teamcode.common.hardware.MergedHardware.LaunchState.IDLE;
 
 import android.annotation.SuppressLint;
 
@@ -11,7 +11,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients;
-import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
+import org.firstinspires.ftc.teamcode.common.hardware.MergedHardware;
+
 
 //a
 @TeleOp(name = "OpMode4")
@@ -19,12 +20,12 @@ import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
 public class OpMode4 extends LinearOpMode {
     public ElapsedTime mRunTime = new ElapsedTime();
 
-    RobotHardware robot = new RobotHardware();
+    MergedHardware robot = new MergedHardware();
 
     private int sleepMs1 = 0;
     private boolean bMoveUpHogback = false;
     private boolean wasPusherMoving = false;
-    RobotHardware.LaunchState launchState = null;
+    MergedHardware.LaunchState launchState = null;
 
     public static final double GATE_OPEN = 1.0;
     public static final double GATE_CLOSED = 0.45; // Fully closed position
@@ -131,7 +132,7 @@ public class OpMode4 extends LinearOpMode {
                 robot.hogback.setPower(BotCoefficients.HOGBACK_STOP);
 
                 if (shotRequested) {
-                    launchState = RobotHardware.LaunchState.CLOSED;
+                    launchState = MergedHardware.LaunchState.CLOSED;
                 }
                 break;
 
@@ -148,7 +149,7 @@ public class OpMode4 extends LinearOpMode {
 
                 if (robot.hogback.getVelocity() <= HOGBACK_MIN_VELOCITY || gamepad2.dpad_right) {
                     robot.gate.setPosition(GATE_OPEN);
-                    launchState = RobotHardware.LaunchState.OPEN;
+                    launchState = MergedHardware.LaunchState.OPEN;
                 }
                 break;
 
@@ -164,7 +165,7 @@ public class OpMode4 extends LinearOpMode {
 
                 if (gamepad2.dpad_left || robot.hogback.getVelocity() > HOGBACK_MIN_VELOCITY) {
                     robot.gate.setPosition(GATE_CLOSED);
-                    launchState = RobotHardware.LaunchState.CLOSED;
+                    launchState = MergedHardware.LaunchState.CLOSED;
                 } else {
                     robot.gate.setPosition(GATE_OPEN);
                 }

@@ -14,12 +14,12 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
-import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
+import org.firstinspires.ftc.teamcode.common.hardware.MergedHardware;
 
 @Autonomous(name="Gyro", group = "test")
 
 public class Gyro extends LinearOpMode {
-    RobotHardware robot = new RobotHardware();
+    MergedHardware robot = new MergedHardware();
     // Declare OpMode members.
     private ElapsedTime runtime = new ElapsedTime();
 
