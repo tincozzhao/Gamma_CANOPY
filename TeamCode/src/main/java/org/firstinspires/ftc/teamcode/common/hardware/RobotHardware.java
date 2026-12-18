@@ -37,6 +37,8 @@ public class RobotHardware {
 
     public Servo gate = null;
 
+    public Servo pedal = null;
+
     public DcMotor intake1 = null;
 
     public DcMotor intake2 = null;
@@ -81,6 +83,7 @@ public class RobotHardware {
         intake2 = hwMap.get(DcMotor.class, "intake2");
        // limelight = hwMap.get(Limelight3A.class, "limelight");
         gate = hwMap.get(Servo.class, "gate");
+        pedal = hwMap.get(Servo.class, "pedal");
 
 
         // set Brake zero power behavior
@@ -105,6 +108,7 @@ public class RobotHardware {
 
        // gate.setPower(0);
         gate.setPosition(0.45);
+        pedal.setPosition(0.0);
        // limelight.stop();
 
         // If there are encoders connected, switch to RUN_USING_ENCODER mode for greater accuracy

@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.opmode.OpMode;
 
 import static org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients.HOGBACK_MIN_VELOCITY;
 import static org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients.HOGBACK_TARGET_VELOCITY;
+import static org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients.PEDAL_DOWN;
+import static org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients.PEDAL_UP;
 import static org.firstinspires.ftc.teamcode.common.hardware.RobotHardware.LaunchState.IDLE;
 
 import android.annotation.SuppressLint;
@@ -113,6 +115,13 @@ public class OpMode4 extends LinearOpMode {
             } else if (gamepad2.dpad_left) {
                 robot.gate.setPosition(GATE_CLOSED);
             }
+
+            if (gamepad2.dpad_up) {
+                robot.pedal.setPosition(PEDAL_UP);
+            } else if (gamepad2.dpad_down) {
+                robot.pedal.setPosition(PEDAL_DOWN);
+            }
+
 
             telemetry.addData("Hogback Velocity", robot.hogback.getVelocity());
             telemetry.addData("Launch State", launchState);

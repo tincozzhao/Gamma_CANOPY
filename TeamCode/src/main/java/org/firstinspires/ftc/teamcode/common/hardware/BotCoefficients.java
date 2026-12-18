@@ -6,6 +6,10 @@ public class BotCoefficients {
     public static final double HOGBACK_POWERDOWN = 0.8;
     public static final double HOGBACK_STOP = 0.0;
 
+    public static final double PEDAL_UP = 0.0;
+    public static final double PEDAL_DOWN = 0.4;
+
+
     public static final double INTAKE_POWER = 0.4;
     public static final double INTAKE_REVERSE = -0.4;
 
