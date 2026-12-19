@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AngularVelocity;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
+import org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
@@ -92,6 +93,8 @@ public abstract class AutoHardware extends LinearOpMode {
 
         hogback = hardwareMap.get(DcMotorEx.class, "hogback");
 
+        hogback.setDirection(BotCoefficients.HOGBACK_DIRECTION);
+
         hogback.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         hogback.setZeroPowerBehavior(
@@ -135,8 +138,10 @@ public abstract class AutoHardware extends LinearOpMode {
                 DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Motor directions
-        frontrightDrive.setDirection(DcMotor.Direction.FORWARD);
-        frontleftDrive.setDirection(DcMotor.Direction.REVERSE);
+        frontleftDrive.setDirection(BotCoefficients.MOTOR_FL_DIRECTION);
+        frontrightDrive.setDirection(BotCoefficients.MOTOR_FR_DIRECTION);
+        backleftDrive.setDirection(BotCoefficients.MOTOR_BL_DIRECTION);
+        backrightDrive.setDirection(BotCoefficients.MOTOR_BR_DIRECTION);
 
         // Initialize other motors
         initHogback();
