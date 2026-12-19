@@ -6,8 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 @Autonomous(name = "AutoShoot", group = "Robot")
 
 public class AutoShoot extends AutoHardware {
-
-    // Hogback velocity constants
+    
     private static final double HOGBACK_TARGET_VELOCITY = 1600;
     private static final double HOGBACK_MIN_VELOCITY = 1500;
 
