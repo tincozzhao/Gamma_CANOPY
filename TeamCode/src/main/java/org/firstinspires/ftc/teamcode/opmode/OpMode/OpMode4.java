@@ -47,9 +47,9 @@ public class OpMode4 extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
-            double horizontal = -1.0 * gamepad1.right_stick_x * 0.6;
-            double vertical = gamepad1.right_stick_y * 0.6;
-            double turn = -1.0 * gamepad1.left_stick_x * 0.6;
+            double horizontal = -1.0 * gamepad1.right_stick_x;
+            double vertical = gamepad1.right_stick_y;
+            double turn = -1.0 * gamepad1.left_stick_x;
 
             double flPower = vertical + turn + horizontal;
             double frPower = vertical - turn - horizontal;
