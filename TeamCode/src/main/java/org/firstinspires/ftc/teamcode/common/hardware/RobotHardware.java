@@ -98,6 +98,7 @@ public class RobotHardware {
         motorbl.setDirection(DcMotor.Direction.REVERSE);
         motorfr.setDirection(DcMotor.Direction.REVERSE);
         motorbr.setDirection(DcMotor.Direction.REVERSE);
+        hogback.setDirection(DcMotor.Direction.REVERSE);
         hogback.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         hogback.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
