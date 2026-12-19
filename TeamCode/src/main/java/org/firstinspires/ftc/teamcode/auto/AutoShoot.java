@@ -6,9 +6,10 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 @Autonomous(name = "AutoShoot", group = "Robot")
 
 public class AutoShoot extends AutoHardware {
-    
-    private static final double HOGBACK_TARGET_VELOCITY = 1600;
-    private static final double HOGBACK_MIN_VELOCITY = 1500;
+
+    // Hogback velocity
+    private static final double HOGBACK_TARGET_VELOCITY = 1300;
+    private static final double HOGBACK_MIN_VELOCITY = 1200;
 
     // Intake power
     private static final double INTAKE_POWER = 0.8;
@@ -36,14 +37,21 @@ public class AutoShoot extends AutoHardware {
 
         if (isStopRequested()) return;
 
-        // 1. Start hogback
+        // 1. Move forward 2 inches
+        telemetry.addLine("Moving Forward...");
+        telemetry.update();
+
+        encoderDrive(1.0, 8.0, 8.0, 3.0);
+        if (!opModeIsActive()) return;
+
+        // 2. Start hogback
         hogback.setVelocity(HOGBACK_TARGET_VELOCITY);
 
-        // 2. Start intake
+        // 3. Start intake
         intake1.setPower(INTAKE_POWER);
         intake2.setPower(INTAKE_POWER);
 
-        // 3. Wait for minimum hogback velocity
+        // 4. Wait for minimum hogback velocity
         while (opModeIsActive() &&
                 hogback.getVelocity() < HOGBACK_MIN_VELOCITY) {
 
@@ -64,10 +72,10 @@ public class AutoShoot extends AutoHardware {
 
         if (!opModeIsActive()) return;
 
-        // 4. Open gate
+        // 5. Open gate
         gate.setPosition(GATE_OPEN);
 
-        // 5. Shoot for 10 seconds
+        // 6. Shoot for 10 seconds
         runtime.reset();
 
         while (opModeIsActive() &&
@@ -85,7 +93,7 @@ public class AutoShoot extends AutoHardware {
             idle();
         }
 
-        // 6. Stop all mechanisms
+        // 7. Stop all mechanisms
         hogback.setVelocity(0);
 
         intake1.setPower(0);
