@@ -24,16 +24,6 @@ public abstract class AutoHardware extends LinearOpMode {
     protected DcMotor frontleftDrive = null;
     protected DcMotor frontrightDrive = null;
 
-    // Hogback motor - supports velocity control
-    protected DcMotorEx hogback = null;
-
-    // Intake motor
-    protected DcMotor intake1 = null;
-    protected DcMotor intake2 = null;
-
-    // Pusher servos
-    protected Servo gate = null;
-
     // Timer
     protected ElapsedTime runtime = new ElapsedTime();
 
@@ -75,35 +65,10 @@ public abstract class AutoHardware extends LinearOpMode {
 
     // Initialize all hardware
     public void initAll() {
-        initServo();
         initMotor();
         initIMU();
     }
-
-
-    // Initialize pusher servos
-    public void initServo() {
-
-        gate = hardwareMap.get(Servo.class, "gate");
-    }
-
-
-    // Initialize hogback
-    public void initHogback() {
-
-        hogback = hardwareMap.get(DcMotorEx.class, "hogback");
-
-        hogback.setDirection(BotCoefficients.HOGBACK_DIRECTION);
-
-        hogback.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
-        hogback.setZeroPowerBehavior(
-                DcMotor.ZeroPowerBehavior.BRAKE);
-    }
-
-
-    // Initialize intake
-    public void initIntakes() {
+/*    public void initIntakes() {
 
         intake1 = hardwareMap.get(DcMotor.class, "intake1");
         intake2 = hardwareMap.get(DcMotor.class, "intake2");
@@ -113,7 +78,7 @@ public abstract class AutoHardware extends LinearOpMode {
 
         intake1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intake2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-    }
+    } */
 
 
     // Initialize drivetrain and motors
@@ -144,8 +109,6 @@ public abstract class AutoHardware extends LinearOpMode {
         backrightDrive.setDirection(BotCoefficients.MOTOR_BR_DIRECTION);
 
         // Initialize other motors
-        initHogback();
-        initIntakes();
     }
 
 

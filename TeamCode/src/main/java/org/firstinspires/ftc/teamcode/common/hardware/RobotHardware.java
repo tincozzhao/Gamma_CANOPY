@@ -33,16 +33,6 @@ public class RobotHardware {
 
     public DcMotor motorbl = null;
 
-    public DcMotorEx hogback = null;
-
-    public Servo gate = null;
-
-    public Servo pedal = null;
-
-    public DcMotor intake1 = null;
-
-    public DcMotor intake2 = null;
-
   // public Limelight3A limelight;
 
     public IMU imu;
@@ -78,12 +68,6 @@ public class RobotHardware {
         motorfr = hwMap.get(DcMotor.class, "motorfr");
         motorbl = hwMap.get(DcMotor.class, "motorbl");
         motorbr = hwMap.get(DcMotor.class, "motorbr");
-        hogback = hwMap.get(DcMotorEx.class, "hogback");
-        intake1 = hwMap.get(DcMotor.class, "intake1");
-        intake2 = hwMap.get(DcMotor.class, "intake2");
-       // limelight = hwMap.get(Limelight3A.class, "limelight");
-        gate = hwMap.get(Servo.class, "gate");
-        pedal = hwMap.get(Servo.class, "pedal");
 
 
         // set Brake zero power behavior
@@ -91,26 +75,11 @@ public class RobotHardware {
         motorfl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         motorbr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         motorbl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        hogback.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        intake1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        intake2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         motorfl.setDirection(BotCoefficients.MOTOR_FL_DIRECTION);
         motorbl.setDirection(BotCoefficients.MOTOR_BL_DIRECTION);
         motorfr.setDirection(BotCoefficients.MOTOR_FR_DIRECTION);
         motorbr.setDirection(BotCoefficients.MOTOR_BR_DIRECTION);
-        hogback.setDirection(BotCoefficients.HOGBACK_DIRECTION);
-        hogback.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        hogback.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
-        hogback.setPIDFCoefficients(
-                DcMotor.RunMode.RUN_USING_ENCODER,
-                new PIDFCoefficients(10, 3, 0, 12)
-        );
-
-       // gate.setPower(0);
-        gate.setPosition(0.45);
-        pedal.setPosition(0.0);
-       // limelight.stop();
 
         // If there are encoders connected, switch to RUN_USING_ENCODER mode for greater accuracy
         setDrivetrainMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);

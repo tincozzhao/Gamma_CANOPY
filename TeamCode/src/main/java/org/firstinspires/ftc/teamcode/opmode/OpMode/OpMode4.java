@@ -23,9 +23,9 @@ public class OpMode4 extends LinearOpMode {
 
     RobotHardware robot = new RobotHardware();
 
-    private int sleepMs1 = 0;
-    private boolean bMoveUpHogback = false;
-    private boolean wasPusherMoving = false;
+    private final int sleepMs1 = 0;
+    private final boolean bMoveUpHogback = false;
+    private final boolean wasPusherMoving = false;
     RobotHardware.LaunchState launchState = null;
 
     public static final double GATE_OPEN = 1.0;
@@ -71,59 +71,6 @@ public class OpMode4 extends LinearOpMode {
                     robot.motorbr.getCurrentPosition()
             ));
 
-
-            // 1. Moving Forward
-            if (gamepad2.right_stick_y < -0.5 ) {
-                robot.hogback.setPower(BotCoefficients.HOGBACK_POWERUP);
-//                currentVelocity = robot.hogback.getVelocity();
-//                while (robot.hogback.getVelocity() < BotCoefficients.HOGBACK_MIN_VELOCITY) {
-
-            }
-// 2. Moving Backward
-            else if (gamepad2.right_stick_y > 0.5) {
-                robot.hogback.setPower(BotCoefficients.HOGBACK_POWERDOWN);
-            }
-// 3. Joystick is back in the neutral/original position
-            else {
-                robot.hogback.setPower(BotCoefficients.HOGBACK_STOP); // Sets power to 0.0
-            }
-
-            // 1. Intake Start
-            if (gamepad2.a) {
-                robot.intake1.setPower(BotCoefficients.INTAKE_POWER);
-                robot.intake2.setPower(BotCoefficients.INTAKE_POWER);
-            }
-// 2. Moving Backward
-            else if (gamepad2.x) {
-                robot.intake1.setPower(BotCoefficients.INTAKE_REVERSE);
-                robot.intake2.setPower(BotCoefficients.INTAKE_REVERSE);
-            }
-
-
-// 3. Joystick is back in the neutral/original position
-            else if (gamepad2.b) {
-                robot.intake1.setPower(BotCoefficients.INTAKE_STOP); // Sets power to 0.0
-                robot.intake2.setPower(BotCoefficients.INTAKE_STOP);
-            }
-
-            // Launch state machine
-            launch(gamepad2.right_stick_y < -0.5);
-
-            // Manual D-pad override (runs AFTER launch() so player inputs OVERWRITE automatic gate position)
-            if (gamepad2.dpad_right) {
-                robot.gate.setPosition(GATE_OPEN);
-            } else if (gamepad2.dpad_left) {
-                robot.gate.setPosition(GATE_CLOSED);
-            }
-
-            if (gamepad2.dpad_up) {
-                robot.pedal.setPosition(PEDAL_UP);
-            } else if (gamepad2.dpad_down) {
-                robot.pedal.setPosition(PEDAL_DOWN);
-            }
-
-
-            telemetry.addData("Hogback Velocity", robot.hogback.getVelocity());
             telemetry.addData("Launch State", launchState);
             telemetry.update();
         }
@@ -133,55 +80,8 @@ public class OpMode4 extends LinearOpMode {
         if (launchState == null) {
             launchState = IDLE;
         }
-
-        switch (launchState) {
-            case IDLE:
-                robot.gate.setPosition(GATE_CLOSED);
-                robot.hogback.setPower(BotCoefficients.HOGBACK_STOP);
-
-                if (shotRequested) {
-                    launchState = RobotHardware.LaunchState.CLOSED;
-                }
-                break;
-
-            case CLOSED:
-                if (!shotRequested) {
-                    robot.gate.setPosition(GATE_CLOSED);
-                    robot.hogback.setPower(BotCoefficients.HOGBACK_STOP);
-                    launchState = IDLE;
-                    break;
-                }
-
-                robot.gate.setPosition(GATE_CLOSED);
-                robot.hogback.setVelocity(HOGBACK_TARGET_VELOCITY);
-
-                if (robot.hogback.getVelocity() <= HOGBACK_MIN_VELOCITY || gamepad2.dpad_right) {
-                    robot.gate.setPosition(GATE_OPEN);
-                    launchState = RobotHardware.LaunchState.OPEN;
-                }
-                break;
-
-            case OPEN:
-                if (!shotRequested) {
-                    robot.gate.setPosition(GATE_CLOSED);
-                    robot.hogback.setPower(BotCoefficients.HOGBACK_STOP);
-                    launchState = IDLE;
-                    break;
-                }
-
-                robot.hogback.setVelocity(HOGBACK_TARGET_VELOCITY);
-
-                if (gamepad2.dpad_left || robot.hogback.getVelocity() > HOGBACK_MIN_VELOCITY) {
-                    robot.gate.setPosition(GATE_CLOSED);
-                    launchState = RobotHardware.LaunchState.CLOSED;
-                } else {
-                    robot.gate.setPosition(GATE_OPEN);
-                }
-                break;
-        }
     }
 }
-
 
 
 
