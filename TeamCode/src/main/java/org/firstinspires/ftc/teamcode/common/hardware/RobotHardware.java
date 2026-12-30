@@ -104,7 +104,7 @@ public class RobotHardware {
 
         hogback.setPIDFCoefficients(
                 DcMotor.RunMode.RUN_USING_ENCODER,
-                new PIDFCoefficients(10, 3, 0, 12)
+                new PIDFCoefficients(10, 1.0, 0, 12.2)
         );
 
        // gate.setPower(0);
