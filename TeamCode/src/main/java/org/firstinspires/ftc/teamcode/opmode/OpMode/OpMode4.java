@@ -1,4 +1,3 @@
-
 package org.firstinspires.ftc.teamcode.opmode.OpMode;
 
 import static org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients.HOGBACK_MIN_VELOCITY;
@@ -9,6 +8,7 @@ import static org.firstinspires.ftc.teamcode.common.hardware.RobotHardware.Launc
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.common.hardware.BotCoefficients;
 import org.firstinspires.ftc.teamcode.common.hardware.RobotHardware;
@@ -22,6 +22,20 @@ public class OpMode4 extends LinearOpMode {
 
     public static final double GATE_OPEN = 1.0;
     public static final double GATE_CLOSED = 0.45;
+
+    // Gate delay timer
+    // Gate delay timer
+    private ElapsedTime gateTimer = new ElapsedTime();
+    private boolean gateWaiting = false;
+
+    private static final double GATE_DELAY = 1.5;
+
+    // Pause between shots
+    private ElapsedTime shotPauseTimer = new ElapsedTime();
+    private boolean shotPauseActive = false;
+
+    private static final double SHOT_PAUSE = 1.0;
+
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -81,6 +95,7 @@ public class OpMode4 extends LinearOpMode {
                 robot.gate.setPosition(GATE_CLOSED);
                 robot.hogback.setPower(BotCoefficients.HOGBACK_POWERDOWN);
                 launchState = IDLE;
+                gateWaiting = false;
 
             } else {
 
@@ -159,6 +174,11 @@ public class OpMode4 extends LinearOpMode {
                     robot.gate.getPosition()
             );
 
+            telemetry.addData(
+                    "Gate Timer",
+                    gateWaiting ? gateTimer.seconds() : "Not waiting"
+            );
+
             telemetry.update();
         }
     }
@@ -180,6 +200,8 @@ public class OpMode4 extends LinearOpMode {
                 robot.gate.setPosition(GATE_CLOSED);
                 robot.hogback.setPower(BotCoefficients.HOGBACK_STOP);
 
+                gateWaiting = false;
+
                 if (shotRequested) {
                     launchState = RobotHardware.LaunchState.CLOSED;
                 }
@@ -193,6 +215,7 @@ public class OpMode4 extends LinearOpMode {
                     robot.gate.setPosition(GATE_CLOSED);
                     robot.hogback.setPower(BotCoefficients.HOGBACK_STOP);
 
+                    gateWaiting = false;
                     launchState = IDLE;
                     break;
                 }
@@ -201,12 +224,31 @@ public class OpMode4 extends LinearOpMode {
 
                 robot.hogback.setVelocity(HOGBACK_TARGET_VELOCITY);
 
-                // Open gate once target shooting speed is reached
-                if (robot.hogback.getVelocity() <= HOGBACK_MIN_VELOCITY) {
+                // Check whether hogback has reached minimum speed
+                double currentSpeed = Math.abs(robot.hogback.getVelocity());
+                double minimumSpeed = Math.abs(HOGBACK_MIN_VELOCITY);
 
-                    robot.gate.setPosition(GATE_OPEN);
+                if (currentSpeed >= minimumSpeed) {
 
-                    launchState = RobotHardware.LaunchState.OPEN;
+                    // Start timer once minimum speed is reached
+                    if (!gateWaiting) {
+                        gateTimer.reset();
+                        gateWaiting = true;
+                    }
+
+                    // Open gate after 1.5 seconds
+                    if (gateTimer.seconds() >= GATE_DELAY) {
+
+                        robot.gate.setPosition(GATE_OPEN);
+
+                        launchState = RobotHardware.LaunchState.OPEN;
+                        gateWaiting = false;
+                    }
+
+                } else {
+
+                    // Reset timer if hogback drops below minimum speed
+                    gateWaiting = false;
                 }
 
                 break;
@@ -218,6 +260,7 @@ public class OpMode4 extends LinearOpMode {
                     robot.gate.setPosition(GATE_CLOSED);
                     robot.hogback.setPower(BotCoefficients.HOGBACK_STOP);
 
+                    gateWaiting = false;
                     launchState = IDLE;
                     break;
                 }
@@ -225,11 +268,13 @@ public class OpMode4 extends LinearOpMode {
                 robot.hogback.setVelocity(HOGBACK_TARGET_VELOCITY);
 
                 // Close gate if hogback loses too much velocity
-                if (gamepad2.dpad_left ||
-                        robot.hogback.getVelocity() > HOGBACK_MIN_VELOCITY) {
+                double openSpeed = Math.abs(robot.hogback.getVelocity());
+
+                if (gamepad2.dpad_left || openSpeed < Math.abs(HOGBACK_MIN_VELOCITY)) {
 
                     robot.gate.setPosition(GATE_CLOSED);
 
+                    gateWaiting = false;
                     launchState = RobotHardware.LaunchState.CLOSED;
 
                 } else {

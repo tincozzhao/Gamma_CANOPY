@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 public class AutoShoot extends AutoHardware {
 
 
-    private static final double HOGBACK_TARGET_VELOCITY = 1300;
-    private static final double HOGBACK_MIN_VELOCITY = 1200;
+    private static final double HOGBACK_TARGET_VELOCITY = 1250;
+    private static final double HOGBACK_MIN_VELOCITY = 1150;
 
     // Intake power
     private static final double INTAKE_POWER = 0.8;
@@ -36,13 +36,6 @@ public class AutoShoot extends AutoHardware {
         waitForStart();
 
         if (isStopRequested()) return;
-
-        // 1. Move forward 2 inches
-        telemetry.addLine("Moving Forward...");
-        telemetry.update();
-
-        encoderDrive(1.0, 8.0, 8.0, 3.0);
-        if (!opModeIsActive()) return;
 
         // 2. Start hogback
         hogback.setVelocity(HOGBACK_TARGET_VELOCITY);
